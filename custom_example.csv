@@ -1,0 +1,6 @@
+
+component,depends_on,requirement,test
+ShopUI,OrderService,FR01,TC01
+OrderService,InventoryDB,FR02,TC02
+InventoryDB,,FR03,TC03
+PaymentService,,FR04,TC04

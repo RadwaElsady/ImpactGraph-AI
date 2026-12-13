@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rdf:RDF xmlns:ns1="http://www.w3.org/2000/01/rdf-schema#" xmlns:ns2="http://www.w3.org/2002/07/owl#" xmlns:ns3="http://impactgraph.ai/ontology#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#hasComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <ns1:domain rdf:resource="http://impactgraph.ai/ontology#SoftwareProject" />
+    <ns1:range rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#verifies">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <ns1:domain rdf:resource="http://impactgraph.ai/ontology#TestCase" />
+    <ns1:range rdf:resource="http://impactgraph.ai/ontology#Requirement" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#sourceNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <ns1:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#directlyDependsOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <ns1:domain rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" />
+    <ns1:range rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" />
+    <ns1:subPropertyOf rdf:resource="http://impactgraph.ai/ontology#dependsOn" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#isImplementedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <ns2:inverseOf rdf:resource="http://impactgraph.ai/ontology#implements" />
+    <ns1:domain rdf:resource="http://impactgraph.ai/ontology#Requirement" />
+    <ns1:range rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#implements">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <ns1:domain rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" />
+    <ns1:range rdf:resource="http://impactgraph.ai/ontology#Requirement" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NonFunctionalRequirement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <ns1:subClassOf rdf:resource="http://impactgraph.ai/ontology#Requirement" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nac20c1c622a441d99fbaae498e2d8e5d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction" />
+    <ns2:onProperty rdf:resource="http://impactgraph.ai/ontology#dependsOn" />
+    <ns2:someValuesFrom rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc9b3e0c470d24d1abbe32ed8479ce219">
+    <rdf:first rdf:nodeID="Nac20c1c622a441d99fbaae498e2d8e5d" />
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#SoftwareProject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#dependsOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty" />
+    <ns1:domain rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" />
+    <ns1:range rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#SoftwareChange">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#modifies">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty" />
+    <ns1:domain rdf:resource="http://impactgraph.ai/ontology#SoftwareChange" />
+    <ns1:range rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FunctionalRequirement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <ns1:subClassOf rdf:resource="http://impactgraph.ai/ontology#Requirement" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#plannedStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty" />
+    <ns1:range rdf:resource="http://www.w3.org/2001/XMLSchema#string" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6edd212060f742d2b475c1aa33b926f3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <ns2:intersectionOf rdf:nodeID="N6257afd142df4960a4b378a4426144b1" />
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6257afd142df4960a4b378a4426144b1">
+    <rdf:first rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" />
+    <rdf:rest rdf:nodeID="Nc9b3e0c470d24d1abbe32ed8479ce219" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#DependentComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+    <ns1:subClassOf rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" />
+    <ns2:equivalentClass rdf:nodeID="N6edd212060f742d2b475c1aa33b926f3" />
+    <ns1:comment>Inferred class of software components with at least one modeled dependency. No individual is asserted to belong to this class.</ns1:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TestCase">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#Requirement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#SoftwareComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class" />
+  </rdf:Description>
+<rdf:Description rdf:about="http://impactgraph.ai/ontology#FR01"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#FR02"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#FR03"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#FR04"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#InventoryDB"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" /><ns3:implements rdf:resource="http://impactgraph.ai/ontology#FR03" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#OrderService"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" /><ns3:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#InventoryDB" /><ns3:implements rdf:resource="http://impactgraph.ai/ontology#FR02" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#PaymentService"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" /><ns3:implements rdf:resource="http://impactgraph.ai/ontology#FR04" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#ShopUI"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent" /><ns3:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#OrderService" /><ns3:implements rdf:resource="http://impactgraph.ai/ontology#FR01" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#TC01"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase" /><ns3:verifies rdf:resource="http://impactgraph.ai/ontology#FR01" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#TC02"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase" /><ns3:verifies rdf:resource="http://impactgraph.ai/ontology#FR02" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#TC03"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase" /><ns3:verifies rdf:resource="http://impactgraph.ai/ontology#FR03" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#TC04"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase" /><ns3:verifies rdf:resource="http://impactgraph.ai/ontology#FR04" /></rdf:Description><rdf:Description rdf:about="http://impactgraph.ai/ontology#CustomProject"><rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual" /><rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareProject" /><ns3:hasComponent rdf:resource="http://impactgraph.ai/ontology#ShopUI" /><ns3:hasComponent rdf:resource="http://impactgraph.ai/ontology#OrderService" /><ns3:hasComponent rdf:resource="http://impactgraph.ai/ontology#InventoryDB" /><ns3:hasComponent rdf:resource="http://impactgraph.ai/ontology#PaymentService" /></rdf:Description></rdf:RDF>

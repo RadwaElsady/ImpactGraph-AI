@@ -1,0 +1,7 @@
+id,description,expected,actual_reference_check,reference_status,HermiT_actual
+IG-01,direct dependency,True,True,PASS,Not run
+IG-02,indirect dependency,True,True,PASS,Not run
+IG-03,not direct,False,False,PASS,Not run
+IG-04,remove dependency,False,False,PASS,Not run
+IG-05,test recommendation,True,True,PASS,Not run
+IG-06,unrelated test excluded,False,False,PASS,Not run

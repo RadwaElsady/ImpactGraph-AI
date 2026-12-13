@@ -1,0 +1,15 @@
+DL Query — select Individuals, start HermiT first. Use the ig: prefix as displayed in Protégé (if bare names resolve in your renderer, those also work).
+
+Q1 All known dependents of DiagnosticRule (direct and indirect):
+ig:SoftwareComponent and (ig:dependsOn value ig:DiagnosticRule)
+
+Q2 Direct dependents only:
+ig:SoftwareComponent and (ig:directlyDependsOn value ig:DiagnosticRule)
+
+Q3 Tests verifying requirements implemented by the modified or dependent components:
+ig:TestCase and (ig:verifies some (ig:isImplementedBy some (ig:SoftwareComponent and ((ig:dependsOn value ig:DiagnosticRule) or {ig:DiagnosticRule}))))
+
+Q4 Lab 12 inferred class membership:
+ig:DependentComponent
+
+Change experiment: delete ONLY the assertion Diagnosis directlyDependsOn DiagnosticRule; synchronize/restart HermiT and rerun Q1 and Q3. Save a backup before editing. Restore assertion after experiment. A missing inference is not proof of no impact (open-world semantics).

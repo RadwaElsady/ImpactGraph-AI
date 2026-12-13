@@ -1,0 +1,24 @@
+dependent,dependency,source_or_modeling_assumption
+WebInterface,PHPBackend,"SRS pp15,19"
+PHPBackend,MySQLDatabase,"SRS pp15,19"
+PHPBackend,Diagnosis,SRS p15
+Diagnosis,DiagnosticRule,SRS p15
+Diagnosis,SymptomQuestionnaire,"SRS pp15,24; modeled input dependency"
+DiagnosisResult,Diagnosis,SRS p24; modeled output dependency
+SafetyWarnings,DiagnosisResult,SRS p24; modeled output dependency
+DiagnosisSafetyNotice,DiagnosisResult,SRS p24; modeled output dependency
+DiagnosisHistory,Diagnosis,"SRS pp15,24; modeled saved-result dependency"
+DiagnosisGuideLinking,DiagnosisResult,SRS FR-12; modeled result dependency
+DiagnosisGuideLinking,RescueGuide,SRS FR-12; modeled guide dependency
+VehicleHistory,DiagnosisHistory,SRS FR-21; modeled history dependency
+VehicleHistory,MaintenanceRecords,SRS FR-21; modeled history dependency
+VehicleManagement,MySQLDatabase,SRS p23
+Registration,MySQLDatabase,"SRS pp19,21"
+LoginRoleAccess,MySQLDatabase,"SRS pp19,23"
+MaintenanceRecords,MySQLDatabase,"SRS pp19,22"
+MaintenanceReminders,MySQLDatabase,"SRS pp19,22,25"
+RescueGuide,PHPBackend,SRS p25
+ProviderDirectory,MySQLDatabase,"SRS pp19,21"
+PasswordSecurity,LoginRoleAccess,SRS NFR-03; modeled credential dependency
+AccessControl,LoginRoleAccess,SRS NFR-02; modeled session dependency
+DataPersistence,MySQLDatabase,SRS NFR-06

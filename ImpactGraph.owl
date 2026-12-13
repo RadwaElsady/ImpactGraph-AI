@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:ig="http://impactgraph.ai/ontology#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR28">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-28</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-01</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC22">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-22</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR22"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#AutoGuard">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareProject"/>
+    <rdfs:label>AutoGuard</rdfs:label>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#AccessControl"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#BilingualUI"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#BrowserCompatibility"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#DataPersistence"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#DemonstrationDataLabels"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#Diagnosis"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#DiagnosisGuideLinking"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#DiagnosisHistory"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#DiagnosisResult"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#DiagnosisSafetyNotice"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#DiagnosticRule"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#LoginRoleAccess"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#Maintainability"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#MaintenanceRecords"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#MaintenanceReminders"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#MySQLDatabase"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#PHPBackend"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#PasswordSecurity"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#Performance"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#ProviderDirectory"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#Registration"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#RescueGuide"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#SafetyWarnings"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#SymptomQuestionnaire"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#Usability"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#VehicleGarage"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#VehicleHistory"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#VehicleManagement"/>
+    <ig:hasComponent rdf:resource="http://impactgraph.ai/ontology#WebInterface"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR21">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-21</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-01</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR01"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NTC08">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>NTC-08</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#NFR08"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC28">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-28</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR28"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#AccessControl">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>AccessControl</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#NFR02"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#LoginRoleAccess"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NFR10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#NonFunctionalRequirement"/>
+    <rdfs:label>NFR-10</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#PHPBackend">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>PHPBackend</rdfs:label>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#MySQLDatabase"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#Diagnosis"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC03">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-03</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR03"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#VehicleHistory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>VehicleHistory</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR21"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#DiagnosisHistory"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#MaintenanceRecords"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NTC02">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>NTC-02</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#NFR02"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#hasComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://impactgraph.ai/ontology#SoftwareProject"/>
+    <rdfs:range rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#RescueGuide">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>RescueGuide</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR10"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#PHPBackend"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#MaintenanceRecords">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>MaintenanceRecords</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR20"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#MySQLDatabase"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#verifies">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:range rdf:resource="http://impactgraph.ai/ontology#Requirement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#sourceNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR06">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-06</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#DiagnosisHistory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>DiagnosisHistory</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR09"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#Diagnosis"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NTC04">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>NTC-04</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#NFR04"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR22">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-22</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC04">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-04</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR04"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#Performance">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>Performance</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#NFR01"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#directlyDependsOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:range rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:subPropertyOf rdf:resource="http://impactgraph.ai/ontology#dependsOn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#ProviderDirectory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>ProviderDirectory</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR13"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#MySQLDatabase"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR05">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-05</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NTC05">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>NTC-05</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#NFR05"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC06">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-06</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR06"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#isImplementedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="http://impactgraph.ai/ontology#implements"/>
+    <rdfs:domain rdf:resource="http://impactgraph.ai/ontology#Requirement"/>
+    <rdfs:range rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR08">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-08</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#implements">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:range rdf:resource="http://impactgraph.ai/ontology#Requirement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NonFunctionalRequirement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://impactgraph.ai/ontology#Requirement"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nac20c1c622a441d99fbaae498e2d8e5d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://impactgraph.ai/ontology#dependsOn"/>
+    <owl:someValuesFrom rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#DataPersistence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>DataPersistence</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#NFR06"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#MySQLDatabase"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC12">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-12</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR12"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#Change01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareChange"/>
+    <rdfs:label>Change01</rdfs:label>
+    <ig:modifies rdf:resource="http://impactgraph.ai/ontology#DiagnosticRule"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC05">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-05</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR05"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NTC03">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>NTC-03</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#NFR03"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc9b3e0c470d24d1abbe32ed8479ce219">
+    <rdf:first rdf:nodeID="Nac20c1c622a441d99fbaae498e2d8e5d"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC08">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-08</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR08"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NFR02">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#NonFunctionalRequirement"/>
+    <rdfs:label>NFR-02</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#SoftwareProject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#MaintenanceReminders">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>MaintenanceReminders</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR22"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#MySQLDatabase"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#LoginRoleAccess">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>LoginRoleAccess</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR02"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#MySQLDatabase"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#dependsOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:domain rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:range rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#SoftwareChange">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NFR01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#NonFunctionalRequirement"/>
+    <rdfs:label>NFR-01</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#modifies">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://impactgraph.ai/ontology#SoftwareChange"/>
+    <rdfs:range rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC21">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-21</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR21"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC09">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-09</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR09"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#DiagnosisSafetyNotice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>DiagnosisSafetyNotice</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#NFR08"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#DiagnosisResult"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NTC09">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>NTC-09</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#NFR09"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NFR06">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#NonFunctionalRequirement"/>
+    <rdfs:label>NFR-06</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FunctionalRequirement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://impactgraph.ai/ontology#Requirement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#DiagnosticRule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>DiagnosticRule</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR06"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NFR05">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#NonFunctionalRequirement"/>
+    <rdfs:label>NFR-05</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NFR08">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#NonFunctionalRequirement"/>
+    <rdfs:label>NFR-08</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#Diagnosis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>Diagnosis</rdfs:label>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#DiagnosticRule"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#SymptomQuestionnaire"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#MySQLDatabase">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>MySQLDatabase</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR09">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-09</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-10</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR10"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR07">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-07</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#BrowserCompatibility">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>BrowserCompatibility</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#NFR09"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR20">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-20</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#SafetyWarnings">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>SafetyWarnings</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR08"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#DiagnosisResult"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#plannedStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR02">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-02</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#Maintainability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>Maintainability</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#NFR10"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6edd212060f742d2b475c1aa33b926f3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N6257afd142df4960a4b378a4426144b1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NFR04">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#NonFunctionalRequirement"/>
+    <rdfs:label>NFR-04</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC20">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-20</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR20"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC02">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-02</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR02"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#Registration">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>Registration</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR01"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#MySQLDatabase"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-10</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#VehicleManagement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>VehicleManagement</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR04"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#MySQLDatabase"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#VehicleGarage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>VehicleGarage</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR03"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC07">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-07</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR07"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NFR09">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#NonFunctionalRequirement"/>
+    <rdfs:label>NFR-09</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR04">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-04</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#BilingualUI">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>BilingualUI</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#NFR05"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6257afd142df4960a4b378a4426144b1">
+    <rdf:first rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdf:rest rdf:nodeID="Nc9b3e0c470d24d1abbe32ed8479ce219"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-13</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#Usability">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>Usability</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#NFR04"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#DependentComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <owl:equivalentClass rdf:nodeID="N6edd212060f742d2b475c1aa33b926f3"/>
+    <rdfs:comment>Inferred class of software components with at least one modeled dependency. No individual is asserted to belong to this class.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#SymptomQuestionnaire">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>SymptomQuestionnaire</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR05"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NTC06">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>NTC-06</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#NFR06"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#DemonstrationDataLabels">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>DemonstrationDataLabels</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR28"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NTC10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>NTC-10</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#NFR10"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR12">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-12</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NTC01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>NTC-01</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#NFR01"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#PasswordSecurity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>PasswordSecurity</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#NFR03"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#LoginRoleAccess"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#DiagnosisGuideLinking">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>DiagnosisGuideLinking</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR12"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#DiagnosisResult"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#RescueGuide"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TC13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#TestCase"/>
+    <rdfs:label>TC-13</rdfs:label>
+    <ig:verifies rdf:resource="http://impactgraph.ai/ontology#FR13"/>
+    <ig:plannedStatus>Planned; not executed in AutoGuard SRS</ig:plannedStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#DiagnosisResult">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>DiagnosisResult</rdfs:label>
+    <ig:implements rdf:resource="http://impactgraph.ai/ontology#FR07"/>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#Diagnosis"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#TestCase">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#FR03">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#FunctionalRequirement"/>
+    <rdfs:label>FR-03</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#WebInterface">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#SoftwareComponent"/>
+    <rdfs:label>WebInterface</rdfs:label>
+    <ig:directlyDependsOn rdf:resource="http://impactgraph.ai/ontology#PHPBackend"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#NFR03">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://impactgraph.ai/ontology#NonFunctionalRequirement"/>
+    <rdfs:label>NFR-03</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#Requirement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://impactgraph.ai/ontology#SoftwareComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+</rdf:RDF>

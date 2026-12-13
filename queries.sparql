@@ -1,0 +1,14 @@
+# Run each SELECT separately. These use explicit data unless the query environment exposes inferred triples.
+PREFIX ig: <http://impactgraph.ai/ontology#>
+SELECT ?component WHERE { ig:AutoGuard ig:hasComponent ?component . }
+
+PREFIX ig: <http://impactgraph.ai/ontology#>
+SELECT ?component WHERE { ?component ig:directlyDependsOn ig:DiagnosticRule . }
+
+PREFIX ig: <http://impactgraph.ai/ontology#>
+SELECT ?test ?requirement ?component WHERE {
+  ?component ig:implements ?requirement .
+  ?test ig:verifies ?requirement .
+  ?component ig:directlyDependsOn* ig:DiagnosticRule .
+}
+# Q3 uses SPARQL property paths over asserted edges, NOT HermiT inference. Use DL Query to demonstrate actual OWL inference.
