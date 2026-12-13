@@ -1,0 +1,1532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ImpactGraph AI</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f4f1;
+    color: #242c3b;
+    font: 15px/1.5 system-ui, Segoe UI, sans-serif;
+}
+
+main {
+    max-width: 1160px;
+    margin: auto;
+    padding: 32px 24px;
+}
+
+header {
+    border-bottom: 1px solid #dddfe4;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: 38px;
+    letter-spacing: -1.6px;
+    margin: 4px 0;
+    color: #29354b;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+p {
+    margin: 5px 0;
+    color: #667085;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #796b8e;
+}
+
+section, .metric {
+    background: white;
+    border: 1px solid #e2e3e8;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 650;
+    margin-bottom: 8px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+select, button {
+    font: inherit;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd1db;
+}
+
+select {
+    flex: 1;
+    min-width: 210px;
+    background: white;
+    color: #29354b;
+}
+
+button {
+    background: #354560;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+input[type="file"] {
+    font: inherit;
+    max-width: 100%;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 36px;
+    line-height: 1.2;
+    margin: 8px 0;
+}
+
+.metric:nth-child(1) {
+    border-top: 4px solid #477a70;
+}
+
+.metric:nth-child(2) {
+    border-top: 4px solid #7c6a9e;
+}
+
+.metric:nth-child(3) {
+    border-top: 4px solid #526782;
+}
+
+.muted {
+    font-size: 13px;
+    color: #667085;
+}
+
+.legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+    font-size: 13px;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 5px;
+    background: var(--tone);
+}
+
+.target {
+    --tone: #a66b42;
+    --soft: #f9eee5;
+}
+
+.direct {
+    --tone: #477a70;
+    --soft: #eaf4ef;
+}
+
+.indirect {
+    --tone: #7c6a9e;
+    --soft: #f1edf8;
+}
+
+.graph {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    align-items: stretch;
+    padding: 14px 0;
+}
+
+.level {
+    flex: 1;
+    min-width: 175px;
+    background: #f8f9fb;
+    border: 1px solid #e5e7ec;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.level h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    color: #697386;
+    margin: 0 0 12px;
+}
+
+.node {
+    width: 100%;
+    text-align: left;
+    background: var(--soft);
+    color: #263244;
+    border: 1px solid var(--tone);
+    border-left: 4px solid var(--tone);
+    margin-bottom: 7px;
+    padding: 9px 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.node:hover,
+.node[aria-pressed=true] {
+    outline: 2px solid var(--tone);
+    outline-offset: 1px;
+}
+
+.explain {
+    background: #f7f8fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 8px;
+}
+
+.explain > h3 {
+    margin: 8px 0;
+}
+
+.path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 9px 0;
+}
+
+.path span {
+    background: white;
+    border: 1px solid #d8dce4;
+    border-radius: 6px;
+    padding: 6px 9px;
+    overflow-wrap: anywhere;
+}
+
+.path b {
+    color: #477a70;
+}
+
+.path-title {
+    font-size: 15px;
+    margin: 18px 0 5px;
+}
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+}
+
+.detail-card {
+    background: white;
+    border: 1px solid #e2e3e8;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.detail-card h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.detail-card p {
+    font-size: 14px;
+}
+
+.impact-type {
+    display: inline-block;
+    background: var(--soft);
+    color: var(--tone);
+    font-size: 12px;
+    font-weight: 650;
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+.test-label {
+    display: block;
+    color: #477a70;
+    padding: 8px 0;
+    border-bottom: 1px solid #eceef1;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tablewrap {
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 11px;
+    border-bottom: 1px solid #e7e9ee;
+}
+
+th {
+    background: #f5f6f8;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafbfc;
+}
+
+td:first-child {
+    font-weight: 650;
+    color: #354560;
+}
+
+#status {
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    color: #667085;
+    font-size: 12px;
+    padding: 20px 0;
+}
+
+@media(max-width: 700px) {
+
+    main {
+        padding: 20px 12px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+    <div class="eyebrow">
+        SOFTWARE CHANGE INTELLIGENCE
+    </div>
+
+    <h1>ImpactGraph AI</h1>
+
+    <p>
+        Understand the change. Trace the impact.
+        Choose the right tests.
+    </p>
+
+</header>
+
+
+<!-- PROJECT WORKSPACE -->
+
+<section>
+
+    <h2>Project workspace</h2>
+
+    <div class="controls">
+
+        <button id="demo">
+            AutoGuard demo
+        </button>
+
+        <input
+            type="file"
+            id="upload"
+            accept=".csv,text/csv">
+
+        <button id="custom">
+            Analyze CSV
+        </button>
+
+    </div>
+
+    <p class="muted" id="workspace">
+        Active project: AutoGuard
+    </p>
+
+    <p class="muted">
+
+        Upload structured project data,
+        not source code or a PDF.
+
+        <a href="/custom_example.csv" download>
+            Download example CSV
+        </a>
+
+    </p>
+
+    <p id="uploadStatus" role="status"></p>
+
+</section>
+
+
+<!-- COMPONENT SELECTION -->
+
+<section>
+
+    <label for="component">
+        Modified component
+    </label>
+
+    <div class="controls">
+
+        <select id="component"></select>
+
+        <button id="refresh">
+            Re-analyze saved ontology
+        </button>
+
+    </div>
+
+    <p class="muted">
+        Potential impact based on modeled dependencies,
+        not confirmed defects.
+    </p>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<div class="stats">
+
+    <div class="metric">
+
+        Direct impact
+
+        <strong id="direct">—</strong>
+
+        <p class="muted">
+            Immediate dependents
+        </p>
+
+    </div>
+
+    <div class="metric">
+
+        Indirect impact
+
+        <strong id="indirect">—</strong>
+
+        <p class="muted">
+            Inferred dependents
+        </p>
+
+    </div>
+
+    <div class="metric">
+
+        Recommended tests
+
+        <strong id="count">—</strong>
+
+        <p class="muted">
+            Linked regression tests
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- IMPACT GRAPH -->
+
+<section>
+
+    <h2>Impact graph</h2>
+
+    <p class="muted">
+        Components grouped by shortest modeled impact path.
+        Select any component to see its actual dependency path.
+    </p>
+
+    <div class="legend">
+
+        <span>
+            <i class="dot target"></i>
+            Modified
+        </span>
+
+        <span>
+            <i class="dot direct"></i>
+            Direct
+        </span>
+
+        <span>
+            <i class="dot indirect"></i>
+            Indirect
+        </span>
+
+    </div>
+
+    <div class="graph" id="graph"></div>
+
+    <p class="muted">
+        Columns represent impact levels.
+        Arrows in the selected path represent
+        actual modeled dependency links.
+    </p>
+
+    <div
+        class="explain"
+        id="explain"
+        aria-live="polite">
+    </div>
+
+</section>
+
+
+<!-- REGRESSION TESTS -->
+
+<section>
+
+    <h2>Regression test recommendations</h2>
+
+    <div class="tablewrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Test</th>
+                    <th>Requirement</th>
+                    <th>Component</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="tests"></tbody>
+
+        </table>
+
+    </div>
+
+    <p class="muted">
+        Suggested tests, not executed by ImpactGraph.
+    </p>
+
+</section>
+
+<p id="status" role="status"></p>
+
+
+<footer>
+
+    <strong>ImpactGraph AI</strong>
+
+    <br>
+
+    Developed by Radwa Ahmed &amp; Rana Maged
+
+    <br>
+
+    Fundamentals of Artificial Intelligence — CF321
+
+    <br>
+
+    Innovation University
+
+</footer>
+
+</main>
+
+
+<script>
+
+const el = id => document.getElementById(id);
+
+
+// Predefined AutoGuard domain explanations.
+// These are not new HermiT inferences.
+
+const impactDescriptions = {
+
+    DiagnosticRule:
+        "Changes may alter the rules used to identify vehicle faults.",
+
+    Diagnosis:
+        "The process of analyzing vehicle symptoms and identifying possible faults may change.",
+
+    DiagnosisResult:
+        "The diagnosis results and suggested vehicle faults displayed to the user may change.",
+
+    DiagnosisGuideLinking:
+        "The connection between diagnosis results and recommended emergency guides may require updating.",
+
+    DiagnosisHistory:
+        "New diagnosis records may contain different results, affecting the consistency of diagnosis history.",
+
+    DiagnosisSafetyNotice:
+        "Safety notices associated with vehicle diagnosis may require review or updating.",
+
+    SafetyWarnings:
+        "Generated safety warnings may change or require verification.",
+
+    RescueGuide:
+        "Recommended emergency instructions may become different or require review.",
+
+    VehicleHistory:
+        "Vehicle history records may contain different diagnostic or maintenance information.",
+
+    PHPBackend:
+        "Request processing, business logic, validation, or returned responses may be affected.",
+
+    WebInterface:
+        "Displayed information, user interactions, or system recommendations may change.",
+
+    MySQLDatabase:
+        "Stored data, database queries, or data consistency may require verification.",
+
+    AccessControl:
+        "User permissions and protected system functions may require security testing.",
+
+    LoginRoleAccess:
+        "Authentication and role-based access behavior may require verification.",
+
+    BilingualUI:
+        "Arabic and English content or translated messages may require updating.",
+
+    MaintenanceRecords:
+        "Saving, retrieving, or updating maintenance records may be affected.",
+
+    MaintenanceReminders:
+        "Maintenance reminders or their scheduling information may change.",
+
+    DataPersistence:
+        "The ability to save and retrieve application information may be affected.",
+
+    BrowserCompatibility:
+        "Application behavior across different browsers may require testing.",
+
+    Maintainability:
+        "Related software modules may require maintenance, review, or updates.",
+
+    DemonstrationDataLabels:
+        "Sample data labels and demonstration information may require revision.",
+
+    Registration:
+        "Account creation, input validation, or stored registration information may be affected.",
+
+    VehicleManagement:
+        "Adding, editing, viewing, or deleting vehicle information may be affected.",
+
+    VehicleGarage:
+        "The list and display of registered vehicles may require verification.",
+
+    ProviderDirectory:
+        "Displayed service provider information may require review.",
+
+    Performance:
+        "Response time and resource usage may require measurement.",
+
+    PasswordSecurity:
+        "Password handling and credential protection may require verification.",
+
+    SymptomQuestionnaire:
+        "Symptom selection, validation and submission may require testing.",
+
+    Usability:
+        "The clarity and ease of completing user tasks may require review."
+
+};
+
+
+// CREATE HTML ELEMENTS
+
+function make(tag, text, cls) {
+
+    const x = document.createElement(tag);
+
+    x.textContent = text || '';
+
+    if (cls) {
+        x.className = cls;
+    }
+
+    return x;
+
+}
+
+
+// DRAW IMPACT GRAPH
+
+function drawGraph(d) {
+
+    const g = el('graph');
+    const e = el('explain');
+
+    g.replaceChildren();
+    e.replaceChildren();
+
+    const allowed = new Set([
+
+        d.target,
+        ...d.direct,
+        ...d.indirect
+
+    ]);
+
+    const children = new Map();
+    const parents = new Map();
+
+    const paths = new Map([
+
+        [d.target, [d.target]]
+
+    ]);
+
+
+    // Build dependency relationships.
+
+    for (const [a, b] of d.edges) {
+
+        if (!allowed.has(a) || !allowed.has(b)) {
+            continue;
+        }
+
+        if (!children.has(b)) {
+            children.set(b, []);
+        }
+
+        children.get(b).push(a);
+
+        if (!parents.has(a)) {
+            parents.set(a, []);
+        }
+
+        parents.get(a).push(b);
+
+    }
+
+
+    // Find shortest impact paths.
+
+    const queue = [d.target];
+
+    for (let i = 0; i < queue.length; i++) {
+
+        const b = queue[i];
+
+        for (const a of (children.get(b) || []).sort()) {
+
+            if (paths.has(a)) {
+                continue;
+            }
+
+            paths.set(a, [
+
+                ...paths.get(b),
+                a
+
+            ]);
+
+            queue.push(a);
+
+        }
+
+    }
+
+
+    // Group components by impact level.
+
+    const groups = new Map();
+
+    for (const n of allowed) {
+
+        const depth = paths.has(n)
+
+            ? paths.get(n).length - 1
+
+            : Infinity;
+
+        if (!groups.has(depth)) {
+            groups.set(depth, []);
+        }
+
+        groups.get(depth).push(n);
+
+    }
+
+
+    // Display detailed impact explanation.
+
+    function show(n) {
+
+        for (const button of g.querySelectorAll('button')) {
+
+            button.setAttribute(
+
+                'aria-pressed',
+
+                String(button.textContent === n)
+
+            );
+
+        }
+
+        const isTarget = n === d.target;
+
+        const isDirect = d.direct.includes(n);
+
+        const type = isTarget
+
+            ? 'target'
+
+            : isDirect
+
+                ? 'direct'
+
+                : 'indirect';
+
+
+        e.replaceChildren(
+
+            make('h2', 'Impact Explanation & Analysis'),
+
+            make('h3', n),
+
+            make(
+
+                'span',
+
+                isTarget
+
+                    ? 'Modified component'
+
+                    : isDirect
+
+                        ? 'Direct impact'
+
+                        : 'Indirect impact',
+
+                'impact-type ' + type
+
+            )
+
+        );
+
+
+        // Impact path.
+
+        e.append(
+
+            make('h3', 'Impact path', 'path-title')
+
+        );
+
+        if (paths.has(n)) {
+
+            const path = make('div', '', 'path');
+
+            paths.get(n).forEach((v, i) => {
+
+                if (i) {
+
+                    path.append(
+                        make('b', '→')
+                    );
+
+                }
+
+                path.append(
+                    make('span', v)
+                );
+
+            });
+
+            e.append(path);
+
+        } else {
+
+            e.append(
+
+                make(
+
+                    'p',
+
+                    'Inferred impact; no explicit path available in the displayed direct edges.'
+
+                )
+
+            );
+
+        }
+
+
+        const grid = make(
+
+            'div',
+            '',
+            'analysis-grid'
+
+        );
+
+
+        function detail(title, description) {
+
+            const card = make(
+
+                'div',
+                '',
+                'detail-card'
+
+            );
+
+            card.append(
+
+                make('h3', title),
+
+                make('p', description)
+
+            );
+
+            grid.append(card);
+
+        }
+
+
+        // Why affected?
+
+        detail(
+
+            '01 — Why affected?',
+
+            isTarget
+
+                ? 'This is the component selected for modification.'
+
+                : isDirect
+
+                    ? n + ' directly depends on ' + d.target
+                      + '. A change may therefore propagate to this component.'
+
+                    : 'HermiT inferred that ' + n
+                      + ' depends on ' + d.target
+                      + ' indirectly through intermediate software components.'
+
+        );
+
+
+        // Potential functional effect.
+
+        detail(
+
+            '02 — Potential functional effect',
+
+            (workspace === 'demo' && impactDescriptions[n])
+
+            || 'The functionality of this component may require review because of its modeled dependency on the selected change.'
+
+        );
+
+
+        // Related dependencies.
+
+        const p = parents.get(n) || [];
+
+        detail(
+
+            '03 — Related dependencies',
+
+            p.length
+
+                ? 'Depends directly on the following components within this impact graph: '
+                  + p.join(', ') + '.'
+
+                : isTarget
+
+                    ? 'This is the starting point of the impact analysis.'
+
+                    : 'No immediate dependency is shown in this impact subgraph.'
+
+        );
+
+
+        // Recommended tests.
+
+        const card = make(
+
+            'div',
+            '',
+            'detail-card'
+
+        );
+
+        card.append(
+
+            make('h3', '04 — Recommended tests')
+
+        );
+
+        const tests = d.tests.filter(
+
+            t => t.component === n
+
+        );
+
+
+        if (tests.length) {
+
+            for (const t of tests) {
+
+                card.append(
+
+                    make(
+
+                        'span',
+
+                        t.test
+                        + ' — Verify requirement '
+                        + t.requirement,
+
+                        'test-label'
+
+                    )
+
+                );
+
+            }
+
+        } else {
+
+            card.append(
+
+                make(
+
+                    'p',
+
+                    'No test case is directly linked to this component in the ontology.'
+
+                )
+
+            );
+
+        }
+
+
+        grid.append(card);
+
+        e.append(grid);
+
+
+        e.append(
+
+            make(
+
+                'p',
+
+                'Affected components are identified by HermiT. '
+                + 'Functional effects are predefined domain explanations, '
+                + 'not confirmed defects or automatically inferred failure predictions.',
+
+                'muted'
+
+            )
+
+        );
+
+    }
+
+
+    // Display impact levels.
+
+    for (
+
+        const depth of
+
+        [...groups.keys()].sort((a, b) => a - b)
+
+    ) {
+
+        const col = make(
+
+            'div',
+            '',
+            'level'
+
+        );
+
+        col.append(
+
+            make(
+
+                'h3',
+
+                depth === 0
+
+                    ? 'Modified component'
+
+                    : depth === 1
+
+                        ? 'Level 1 — Direct'
+
+                        : Number.isFinite(depth)
+
+                            ? `Level ${depth} — Indirect`
+
+                            : 'Other inferred'
+
+            )
+
+        );
+
+
+        for (const n of groups.get(depth).sort()) {
+
+            const b = make(
+
+                'button',
+
+                n,
+
+                'node ' + (
+
+                    n === d.target
+
+                        ? 'target'
+
+                        : d.direct.includes(n)
+
+                            ? 'direct'
+
+                            : 'indirect'
+
+                )
+
+            );
+
+            b.type = 'button';
+
+            b.onclick = () => show(n);
+
+            col.append(b);
+
+        }
+
+        g.append(col);
+
+    }
+
+    show(
+
+        d.direct[0]
+        || d.indirect[0]
+        || d.target
+
+    );
+
+}
+
+
+// PROJECT WORKSPACE
+
+let workspace = 'demo';
+
+let request = 0;
+
+
+// GET ANALYSIS RESULTS
+
+async function update() {
+
+    const id = ++request;
+
+    el('refresh').disabled = true;
+
+    el('status').textContent = 'Analyzing…';
+
+
+    try {
+
+        const r = await fetch(
+
+            '/api/impact?project='
+            + workspace
+            + '&component='
+            + encodeURIComponent(
+                el('component').value
+            ),
+
+            {cache: 'no-store'}
+
+        );
+
+
+        if (!r.ok) {
+
+            throw Error(
+
+                (await r.json()).error
+                || 'Analysis failed'
+
+            );
+
+        }
+
+
+        const d = await r.json();
+
+
+        if (id !== request) {
+            return;
+        }
+
+
+        el('direct').textContent =
+            d.direct.length;
+
+        el('indirect').textContent =
+            d.indirect.length;
+
+        el('count').textContent =
+            d.tests.length;
+
+
+        drawGraph(d);
+
+
+        el('tests').replaceChildren();
+
+
+        for (const t of d.tests) {
+
+            const row = el('tests').insertRow();
+
+            for (
+
+                const k of
+
+                ['test', 'requirement', 'component']
+
+            ) {
+
+                row.insertCell().textContent = t[k];
+
+            }
+
+        }
+
+
+        if (!d.tests.length) {
+
+            const c = el('tests')
+
+                .insertRow()
+
+                .insertCell();
+
+            c.colSpan = 3;
+
+            c.textContent = 'No linked tests found.';
+
+        }
+
+
+        el('status').textContent =
+
+            'Source: ' + d.reasoner
+
+            + ' · OWL snapshot '
+            + d.sha256.slice(0, 12)
+
+            + ' · ontology traceability.';
+
+
+    } catch (e) {
+
+        if (id !== request) {
+            return;
+        }
+
+        for (
+
+            const k of
+
+            ['direct', 'indirect', 'count']
+
+        ) {
+
+            el(k).textContent = '—';
+
+        }
+
+        el('graph').replaceChildren();
+
+        el('explain').replaceChildren();
+
+        el('tests').replaceChildren();
+
+        el('status').textContent = e.message;
+
+
+    } finally {
+
+        if (id === request) {
+
+            el('refresh').disabled = false;
+
+        }
+
+    }
+
+}
+
+
+// LOAD COMPONENTS FOR SELECTED PROJECT
+
+async function loadComponents(list, mode) {
+
+    ++request;
+
+    workspace = mode;
+
+    el('component').replaceChildren();
+
+
+    for (const name of list) {
+
+        el('component').add(
+
+            new Option(name, name)
+
+        );
+
+    }
+
+
+    if (
+
+        mode === 'demo'
+
+        && list.includes('DiagnosticRule')
+
+    ) {
+
+        el('component').value = 'DiagnosticRule';
+
+    }
+
+
+    el('workspace').textContent =
+
+        'Active project: '
+
+        + (
+
+            mode === 'demo'
+
+                ? 'AutoGuard'
+
+                : 'Custom project'
+
+        );
+
+
+    el('refresh').textContent =
+
+        mode === 'demo'
+
+            ? 'Re-analyze saved ontology'
+
+            : 'Refresh custom analysis';
+
+
+    await update();
+
+}
+
+
+// LOAD AUTOGUARD DEMO
+
+async function demo() {
+
+    try {
+
+        const r = await fetch('/api/components');
+
+        if (!r.ok) {
+
+            throw Error('Cannot load demo');
+
+        }
+
+        await loadComponents(
+
+            await r.json(),
+
+            'demo'
+
+        );
+
+    } catch (e) {
+
+        el('uploadStatus').textContent = e.message;
+
+    }
+
+}
+
+el('demo').onclick = demo;
+
+
+// UPLOAD CUSTOM PROJECT CSV
+
+el('custom').onclick = async () => {
+
+    const file = el('upload').files[0];
+
+
+    if (!file) {
+
+        el('uploadStatus').textContent =
+
+            'Select a CSV file first.';
+
+        return;
+
+    }
+
+
+    el('custom').disabled = true;
+
+    el('demo').disabled = true;
+
+
+    el('uploadStatus').textContent =
+
+        'Generating a separate ontology and running HermiT…';
+
+
+    try {
+
+        const r = await fetch(
+
+            '/api/upload',
+
+            {
+
+                method: 'POST',
+
+                headers: {
+
+                    'Content-Type': 'text/csv'
+
+                },
+
+                body: await file.text()
+
+            }
+
+        );
+
+
+        const d = await r.json();
+
+
+        if (!r.ok) {
+
+            throw Error(d.error);
+
+        }
+
+
+        await loadComponents(
+
+            d.components,
+
+            'custom'
+
+        );
+
+
+        el('uploadStatus').textContent =
+
+            'CustomProject.owl generated. Original AutoGuard OWL unchanged.';
+
+
+    } catch (e) {
+
+        el('uploadStatus').textContent = e.message;
+
+
+    } finally {
+
+        el('custom').disabled = false;
+
+        el('demo').disabled = false;
+
+    }
+
+};
+
+
+el('component').onchange = update;
+
+el('refresh').onclick = update;
+
+demo();
+
+</script>
+
+</body>
+</html>
