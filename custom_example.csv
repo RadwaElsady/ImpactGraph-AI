@@ -1,4 +1,3 @@
-
 component,depends_on,requirement,test
 ShopUI,OrderService,FR01,TC01
 OrderService,InventoryDB,FR02,TC02
