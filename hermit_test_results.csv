@@ -1,0 +1,8 @@
+id,description,expected,actual_HermiT,status
+IG-01,Direct Diagnosis dependency,True,True,PASS
+IG-02,Indirect WebInterface dependency,True,True,PASS
+IG-03,WebInterface not a direct dependency,False,False,PASS
+IG-04,"After removing Diagnosis edge, WebInterface dependency no longer inferred",False,False,PASS
+IG-05,TC08 recommended,True,True,PASS
+IG-06,TC22 not recommended,False,False,PASS
+IG-07,Equivalent class classifies Diagnosis,True,True,PASS
